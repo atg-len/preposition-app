@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>介詞學習 App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .mode-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+        }
+
+        .tab.small-tab {
+            font-size: 0.95em;
+            padding: 15px 10px;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .mode-content {
+            display: none;
+        }
+
+        .mode-content.active {
+            display: block;
+        }
+
+        .preposition-select {
+            margin-bottom: 30px;
+        }
+
+        .preposition-select label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .preposition-select select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .examples-list {
+            margin-top: 30px;
+        }
+
+        .example-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .example-item h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .example-item p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .example-item .delete-btn {
+            background: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .example-item .edit-btn {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .example-item .edit-btn:hover {
+            background: #5568d3;
+        }
+
+        .example-item .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .edit-mode {
+            background: #e7f3ff;
+            border-left-color: #667eea;
+        }
+
+        .edit-form {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #667eea;
+        }
+
+        .edit-form input,
+        .edit-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .edit-form .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-form .btn-save {
+            background: #28a745;
+            color: white;
+            flex: 1;
+        }
+
+        .edit-form .btn-cancel {
+            background: #6c757d;
+            color: white;
+            flex: 1;
+        }
+
+        .batch-container {
+            margin-top: 20px;
+        }
+
+        .batch-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .batch-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .batch-table td {
+            padding: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .batch-table input,
+        .batch-table textarea,
+        .batch-table select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+
+        .batch-table textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .batch-table select {
+            cursor: pointer;
+        }
+
+        .batch-table .remove-row {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .batch-table .remove-row:hover {
+            background: #c82333;
+        }
+
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .batch-info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .batch-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .batch-info ul {
+            margin-left: 20px;
+            color: #666;
+        }
+
+        .batch-info ul li {
+            margin: 5px 0;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-filters label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .search-filters select {
+            padding: 8px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .search-results {
+            margin-top: 20px;
+        }
+
+        .search-results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .search-results-header h3 {
+            color: #333;
+            margin: 0;
+        }
+
+        .search-count {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .search-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .search-item .prep-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .search-item .highlight {
+            background: yellow;
+            font-weight: 600;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .search-item-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-item-actions button {
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .btn-view {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #5568d3;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .quiz-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-sentence {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .quiz-sentence .blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 3px solid #667eea;
+            margin: 0 5px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .preposition-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .prep-btn {
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .prep-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .prep-btn.selected {
+            background: #667eea;
+            color: white;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-item .label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .wrong-questions {
+            margin-top: 30px;
+        }
+
+        .wrong-questions h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .wrong-item {
+            background: #fff3cd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            position: relative;
+        }
+
+        .wrong-item .retry-btn {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .wrong-item .retry-btn:hover {
+            background: #5568d3;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .mode-indicator {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .mode-indicator h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .mode-indicator p {
+            color: #666;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 介詞學習 App</h1>
+            <p>掌握英文介詞的最佳工具</p>
+        </div>
+
+        <div class="mode-tabs">
+            <button class="tab small-tab active" onclick="switchMode('input')">📝 單個輸入</button>
+            <button class="tab small-tab" onclick="switchMode('batch')">📊 批量輸入</button>
+            <button class="tab small-tab" onclick="switchMode('search')">🔍 搜尋例句</button>
+            <button class="tab small-tab" onclick="switchMode('practice')">✏️ 練習模式</button>
+        </div>
+
+        <div class="content">
+            <!-- 輸入模式 -->
+            <div id="input-mode" class="mode-content active">
+                <div class="preposition-select">
+                    <label>選擇介詞分類：</label>
+                    <select id="prep-category" onchange="updateExamplesList()">
+                        <option value="in">in</option>
+                        <option value="on">on</option>
+                        <option value="at">at</option>
+                        <option value="by">by</option>
+                        <option value="over">over</option>
+                        <option value="with">with</option>
+                        <option value="for">for</option>
+                        <option value="within">within</option>
+                        <option value="to">to</option>
+                        <option value="of">of</option>
+                        <option value="from">from</option>
+                        <option value="about">about</option>
+                        <option value="into">into</option>
+                        <option value="as">as</option>
+                        <option value="toward">toward</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>例句（用 ___ 表示介詞位置）：</label>
+                    <input type="text" id="example-sentence" placeholder="例如：I live ___ Tokyo">
+                </div>
+
+                <div class="input-group">
+                    <label>解釋：</label>
+                    <textarea id="example-explanation" placeholder="解釋這個介詞在此例句中的用法..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="addExample()">➕ 新增例句</button>
+
+                <div class="examples-list" id="examples-list">
+                    <h3>已輸入的例句</h3>
+                    <div id="examples-container"></div>
+                </div>
+            </div>
+
+            <!-- 批量輸入模式 -->
+            <div id="batch-mode" class="mode-content">
+                <div class="batch-info">
+                    <h3>📊 批量輸入說明</h3>
+                    <ul>
+                        <li>先選擇介詞，然後批量輸入該介詞的多個例句</li>
+                        <li>每行代表一個例句，包含例句和解釋</li>
+                        <li>例句中請用 <strong>___</strong> 表示介詞位置</li>
+                        <li>點擊「新增一行」可以增加更多例句</li>
+                        <li>儲存後可以切換到其他介詞繼續輸入</li>
+                    </ul>
+                </div>
+
+                <div class="preposition-select">
+                    <label>選擇介詞分類：</label>
+                    <select id="batch-prep-category">
+                        <option value="in">in</option>
+                        <option value="on">on</option>
+                        <option value="at">at</option>
+                        <option value="by">by</option>
+                        <option value="over">over</option>
+                        <option value="with">with</option>
+                        <option value="for">for</option>
+                        <option value="within">within</option>
+                        <option value="to">to</option>
+                        <option value="of">of</option>
+                        <option value="from">from</option>
+                        <option value="about">about</option>
+                        <option value="into">into</option>
+                        <option value="as">as</option>
+                        <option value="toward">toward</option>
+                    </select>
+                </div>
+
+                <div class="batch-actions">
+                    <button class="btn btn-secondary" onclick="addBatchRow()">➕ 新增一行</button>
+                    <button class="btn btn-primary" onclick="saveBatchExamples()">💾 儲存全部</button>
+                    <button class="btn btn-danger" onclick="clearBatchTable()">🗑️ 清空表格</button>
+                </div>
+
+                <div class="batch-container">
+                    <table class="batch-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">例句（用 ___ 表示介詞）</th>
+                                <th style="width: 45%;">解釋</th>
+                                <th style="width: 80px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batch-table-body">
+                            <!-- 批量輸入的行會動態生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 搜尋模式 -->
+            <div id="search-mode" class="mode-content">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜尋例句或解釋..." onkeyup="performSearch()">
+                        <button class="btn btn-primary" onclick="performSearch()">🔍 搜尋</button>
+                    </div>
+                    
+                    <div class="search-filters">
+                        <label>篩選介詞：</label>
+                        <select id="search-prep-filter" onchange="performSearch()">
+                            <option value="all">全部</option>
+                            <option value="in">in</option>
+                            <option value="on">on</option>
+                            <option value="at">at</option>
+                            <option value="by">by</option>
+                            <option value="over">over</option>
+                            <option value="with">with</option>
+                            <option value="for">for</option>
+                            <option value="within">within</option>
+                            <option value="to">to</option>
+                            <option value="of">of</option>
+                            <option value="from">from</option>
+                            <option value="about">about</option>
+                            <option value="into">into</option>
+                            <option value="as">as</option>
+                            <option value="toward">toward</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-results">
+                    <div class="search-results-header">
+                        <h3>搜尋結果</h3>
+                        <span class="search-count" id="search-count">共 0 個結果</span>
+                    </div>
+                    <div id="search-results-container">
+                        <div class="no-results">
+                            <p style="font-size: 1.2em;">🔍</p>
+                            <p>輸入關鍵字開始搜尋</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 練習模式 -->
+            <div id="practice-mode" class="mode-content">
+                <div id="mode-indicator" class="mode-indicator">
+                    <h3>🎯 一般練習模式</h3>
+                    <p>從所有已輸入的例句中隨機出題</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-warning" onclick="togglePracticeMode()">🔄 切換錯題練習</button>
+                    <button class="btn btn-danger" onclick="resetStats()">🗑️ 清除成績</button>
+                </div>
+
+                <div id="quiz-container">
+                    <!-- 題目會動態生成 -->
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="number" id="correct-count">0</div>
+                        <div class="label">答對</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number" id="incorrect-count">0</div>
+                        <div class="label">答錯</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number" id="accuracy">0%</div>
+                        <div class="label">正確率</div>
+                    </div>
+                </div>
+
+                <div class="wrong-questions">
+                    <h3>❌ 錯誤記錄</h3>
+                    <div id="wrong-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 數據儲存
+        let data = {
+            examples: {},
+            stats: {
+                correct: 0,
+                incorrect: 0,
+                wrongQuestions: []
+            }
+        };
+
+        // 所有介詞列表
+        const allPrepositions = ['in', 'on', 'at', 'by', 'over', 'with', 'for', 'within', 'to', 'of', 'from', 'about', 'into', 'as', 'toward'];
+
+        // 當前練習題
+        let currentQuestion = null;
+        let selectedAnswer = null;
+
+        // 練習模式狀態
+        let isWrongQuestionMode = false;
+
+        // 正在編輯的例句ID
+        let editingId = null;
+
+        // 從 localStorage 載入數據
+        function loadData() {
+            const saved = localStorage.getItem('prepositionAppData');
+            if (saved) {
+                data = JSON.parse(saved);
+            }
+            // 初始化所有介詞分類
+            allPrepositions.forEach(prep => {
+                if (!data.examples[prep]) {
+                    data.examples[prep] = [];
+                }
+            });
+        }
+
+        // 儲存數據到 localStorage
+        function saveData() {
+            localStorage.setItem('prepositionAppData', JSON.stringify(data));
+        }
+
+        // 切換模式
+        function switchMode(mode) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.mode-content').forEach(content => content.classList.remove('active'));
+            
+            if (mode === 'input') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('input-mode').classList.add('active');
+                updateExamplesList();
+            } else if (mode === 'batch') {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('batch-mode').classList.add('active');
+                initBatchTable();
+            } else if (mode === 'search') {
+                document.querySelectorAll('.tab')[2].classList.add('active');
+                document.getElementById('search-mode').classList.add('active');
+                performSearch();
+            } else {
+                document.querySelectorAll('.tab')[3].classList.add('active');
+                document.getElementById('practice-mode').classList.add('active');
+                startQuiz();
+            }
+        }
+
+        // 新增例句
+        function addExample() {
+            const category = document.getElementById('prep-category').value;
+            const sentence = document.getElementById('example-sentence').value.trim();
+            const explanation = document.getElementById('example-explanation').value.trim();
+
+            if (!sentence || !explanation) {
+                alert('請填寫例句和解釋！');
+                return;
+            }
+
+            if (!sentence.includes('___')) {
+                alert('例句中請用 ___ 表示介詞位置！');
+                return;
+            }
+
+            data.examples[category].push({
+                sentence: sentence,
+                explanation: explanation,
+                preposition: category,
+                id: Date.now()
+            });
+
+            saveData();
+            
+            // 清空輸入框
+            document.getElementById('example-sentence').value = '';
+            document.getElementById('example-explanation').value = '';
+            
+            updateExamplesList();
+            alert('✅ 例句新增成功！');
+        }
+
+        // 更新例句列表
+        function updateExamplesList() {
+            const category = document.getElementById('prep-category').value;
+            const container = document.getElementById('examples-container');
+            const examples = data.examples[category] || [];
+
+            if (examples.length === 0) {
+                container.innerHTML = '<div class="empty-state">📝 還沒有例句，開始新增吧！</div>';
+                return;
+            }
+
+            container.innerHTML = examples.map(ex => {
+                const isEditing = editingId === ex.id;
+                return `
+                    <div class="example-item ${isEditing ? 'edit-mode' : ''}">
+                        <h4>${ex.preposition.toUpperCase()}</h4>
+                        ${isEditing ? `
+                            <div class="edit-form">
+                                <input type="text" id="edit-sentence-${ex.id}" value="${ex.sentence}" placeholder="例句（用 ___ 表示介詞位置）">
+                                <textarea id="edit-explanation-${ex.id}" placeholder="解釋">${ex.explanation}</textarea>
+                                <div class="btn-group">
+                                    <button class="btn btn-save" onclick="saveEdit(${ex.id})">💾 儲存</button>
+                                    <button class="btn btn-cancel" onclick="cancelEdit()">✖️ 取消</button>
+                                </div>
+                            </div>
+                        ` : `
+                            <p><strong>例句：</strong>${ex.sentence.replace('___', `<span style="color: #667eea; font-weight: 700;">${ex.preposition}</span>`)}</p>
+                            <p><strong>解釋：</strong>${ex.explanation}</p>
+                            <button class="edit-btn" onclick="startEdit(${ex.id})">✏️ 編輯</button>
+                            <button class="delete-btn" onclick="deleteExample(${ex.id})">🗑️ 刪除</button>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 刪除例句
+        function deleteExample(id) {
+            if (!confirm('確定要刪除這個例句嗎？')) return;
+
+            for (let prep in data.examples) {
+                data.examples[prep] = data.examples[prep].filter(ex => ex.id !== id);
+            }
+            saveData();
+            updateExamplesList();
+        }
+
+        // 開始編輯例句
+        function startEdit(id) {
+            editingId = id;
+            updateExamplesList();
+        }
+
+        // 取消編輯
+        function cancelEdit() {
+            editingId = null;
+            updateExamplesList();
+        }
+
+        // 儲存編輯
+        function saveEdit(id) {
+            const category = document.getElementById('prep-category').value;
+            const sentence = document.getElementById(`edit-sentence-${id}`).value.trim();
+            const explanation = document.getElementById(`edit-explanation-${id}`).value.trim();
+
+            if (!sentence || !explanation) {
+                alert('請填寫例句和解釋！');
+                return;
+            }
+
+            if (!sentence.includes('___')) {
+                alert('例句中請用 ___ 表示介詞位置！');
+                return;
+            }
+
+            // 找到並更新例句
+            for (let prep in data.examples) {
+                const exampleIndex = data.examples[prep].findIndex(ex => ex.id === id);
+                if (exampleIndex !== -1) {
+                    data.examples[prep][exampleIndex].sentence = sentence;
+                    data.examples[prep][exampleIndex].explanation = explanation;
+                    break;
+                }
+            }
+
+            saveData();
+            editingId = null;
+            updateExamplesList();
+            alert('✅ 例句更新成功！');
+        }
+
+        // 開始測驗
+        function startQuiz() {
+            let allExamples = [];
+
+            // 根據模式選擇題目來源
+            if (isWrongQuestionMode) {
+                // 錯題練習模式
+                if (data.stats.wrongQuestions.length === 0) {
+                    document.getElementById('quiz-container').innerHTML = `
+                        <div class="empty-state">
+                            <p style="font-size: 1.2em;">🎉 太棒了！沒有錯題記錄</p>
+                            <p>點擊上方按鈕切換回一般練習模式</p>
+                        </div>
+                    `;
+                    return;
+                }
+                allExamples = data.stats.wrongQuestions.slice();
+            } else {
+                // 一般練習模式
+                for (let prep in data.examples) {
+                    allExamples = allExamples.concat(data.examples[prep]);
+                }
+
+                if (allExamples.length === 0) {
+                    document.getElementById('quiz-container').innerHTML = `
+                        <div class="empty-state">
+                            <p style="font-size: 1.2em;">還沒有例句可以練習</p>
+                            <p>請先到輸入模式新增例句！</p>
+                        </div>
+                    `;
+                    return;
+                }
+            }
+
+            // 隨機選一題
+            currentQuestion = allExamples[Math.floor(Math.random() * allExamples.length)];
+            selectedAnswer = null;
+
+            // 生成選項（正確答案 + 其他隨機介詞）
+            let options = [currentQuestion.preposition];
+            let otherPreps = allPrepositions.filter(p => p !== currentQuestion.preposition);
+            
+            // 隨機加入 3-4 個其他選項
+            while (options.length < Math.min(5, allPrepositions.length)) {
+                const randomPrep = otherPreps[Math.floor(Math.random() * otherPreps.length)];
+                if (!options.includes(randomPrep)) {
+                    options.push(randomPrep);
+                }
+            }
+
+            // 打亂選項
+            options.sort(() => Math.random() - 0.5);
+
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="quiz-card">
+                    <div class="quiz-sentence">
+                        ${currentQuestion.sentence.replace('___', '<span class="blank">?</span>')}
+                    </div>
+                    <div class="preposition-buttons">
+                        ${options.map(opt => `
+                            <button class="prep-btn" onclick="selectAnswer('${opt}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-success" onclick="checkAnswer()" style="margin-top: 20px;">✓ 確認答案</button>
+                    <div id="feedback"></div>
+                </div>
+            `;
+
+            updateStats();
+            updateWrongList();
+        }
+
+        // 選擇答案
+        function selectAnswer(answer) {
+            selectedAnswer = answer;
+            document.querySelectorAll('.prep-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.textContent === answer) {
+                    btn.classList.add('selected');
+                }
+            });
+        }
+
+        // 檢查答案
+        function checkAnswer() {
+            if (!selectedAnswer) {
+                alert('請先選擇一個答案！');
+                return;
+            }
+
+            const isCorrect = selectedAnswer === currentQuestion.preposition;
+            const feedbackDiv = document.getElementById('feedback');
+
+            if (isCorrect) {
+                data.stats.correct++;
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.innerHTML = `
+                    <p style="font-size: 1.2em; margin-bottom: 10px;">✅ 答對了！</p>
+                    <p><strong>解釋：</strong>${currentQuestion.explanation}</p>
+                `;
+
+                // 如果是錯題練習模式且答對，從錯題列表中移除
+                if (isWrongQuestionMode) {
+                    data.stats.wrongQuestions = data.stats.wrongQuestions.filter(q => 
+                        !(q.sentence === currentQuestion.sentence && 
+                          q.preposition === currentQuestion.preposition)
+                    );
+                }
+            } else {
+                data.stats.incorrect++;
+                
+                // 只在一般模式下記錄新錯題
+                if (!isWrongQuestionMode) {
+                    // 檢查是否已經存在相同的錯題
+                    const exists = data.stats.wrongQuestions.some(q => 
+                        q.sentence === currentQuestion.sentence && 
+                        q.preposition === currentQuestion.preposition
+                    );
+                    
+                    if (!exists) {
+                        data.stats.wrongQuestions.push({
+                            ...currentQuestion,
+                            yourAnswer: selectedAnswer,
+                            timestamp: new Date().toLocaleString()
+                        });
+                    }
+                }
+                
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerHTML = `
+                    <p style="font-size: 1.2em; margin-bottom: 10px;">❌ 答錯了！</p>
+                    <p><strong>正確答案：</strong>${currentQuestion.preposition}</p>
+                    <p><strong>你的答案：</strong>${selectedAnswer}</p>
+                    <p><strong>解釋：</strong>${currentQuestion.explanation}</p>
+                `;
+            }
+
+            saveData();
+
+            setTimeout(() => {
+                startQuiz();
+            }, 3000);
+        }
+
+        // 更新統計
+        function updateStats() {
+            const total = data.stats.correct + data.stats.incorrect;
+            const accuracy = total > 0 ? Math.round((data.stats.correct / total) * 100) : 0;
+
+            document.getElementById('correct-count').textContent = data.stats.correct;
+            document.getElementById('incorrect-count').textContent = data.stats.incorrect;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        // 更新錯誤列表
+        function updateWrongList() {
+            const container = document.getElementById('wrong-list');
+            
+            if (data.stats.wrongQuestions.length === 0) {
+                container.innerHTML = '<div class="empty-state">🎉 目前沒有錯誤記錄！</div>';
+                return;
+            }
+
+            container.innerHTML = data.stats.wrongQuestions.slice(-10).reverse().map((q, index) => `
+                <div class="wrong-item">
+                    <p><strong>題目：</strong>${q.sentence}</p>
+                    <p><strong>正確答案：</strong><span style="color: #28a745; font-weight: 700;">${q.preposition}</span></p>
+                    <p><strong>你的答案：</strong><span style="color: #dc3545; font-weight: 700;">${q.yourAnswer}</span></p>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 5px;">${q.timestamp}</p>
+                    <button class="retry-btn" onclick="practiceThisQuestion(${data.stats.wrongQuestions.length - 1 - index})">
+                        🔄 練習這題
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 練習特定錯題
+        function practiceThisQuestion(index) {
+            const reversedIndex = data.stats.wrongQuestions.length - 1 - index;
+            currentQuestion = data.stats.wrongQuestions[reversedIndex];
+            selectedAnswer = null;
+
+            // 生成選項
+            let options = [currentQuestion.preposition];
+            let otherPreps = allPrepositions.filter(p => p !== currentQuestion.preposition);
+            
+            while (options.length < Math.min(5, allPrepositions.length)) {
+                const randomPrep = otherPreps[Math.floor(Math.random() * otherPreps.length)];
+                if (!options.includes(randomPrep)) {
+                    options.push(randomPrep);
+                }
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="quiz-card">
+                    <div style="background: #fff3cd; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                        <strong>📝 正在練習錯題</strong>
+                    </div>
+                    <div class="quiz-sentence">
+                        ${currentQuestion.sentence.replace('___', '<span class="blank">?</span>')}
+                    </div>
+                    <div class="preposition-buttons">
+                        ${options.map(opt => `
+                            <button class="prep-btn" onclick="selectAnswer('${opt}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-success" onclick="checkAnswer()" style="margin-top: 20px;">✓ 確認答案</button>
+                    <div id="feedback"></div>
+                </div>
+            `;
+
+            // 滾動到題目區域
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 切換練習模式
+        function togglePracticeMode() {
+            isWrongQuestionMode = !isWrongQuestionMode;
+            
+            const indicator = document.getElementById('mode-indicator');
+            if (isWrongQuestionMode) {
+                indicator.innerHTML = `
+                    <h3>❌ 錯題練習模式</h3>
+                    <p>專注練習之前答錯的題目，答對後會自動從錯題本移除</p>
+                `;
+                indicator.style.borderLeftColor = '#ffc107';
+                indicator.style.background = '#fff3cd';
+            } else {
+                indicator.innerHTML = `
+                    <h3>🎯 一般練習模式</h3>
+                    <p>從所有已輸入的例句中隨機出題</p>
+                `;
+                indicator.style.borderLeftColor = '#667eea';
+                indicator.style.background = '#e7f3ff';
+            }
+            
+            startQuiz();
+        }
+
+        // 重置成績
+        function resetStats() {
+            if (!confirm('確定要清除所有成績記錄嗎？\n（例句不會被刪除，只會清除答題統計和錯題記錄）')) {
+                return;
+            }
+            
+            data.stats = {
+                correct: 0,
+                incorrect: 0,
+                wrongQuestions: []
+            };
+            
+            saveData();
+            updateStats();
+            updateWrongList();
+            
+            alert('✅ 成績已清除！可以重新開始練習了');
+            
+            // 如果在錯題模式，切回一般模式
+            if (isWrongQuestionMode) {
+                isWrongQuestionMode = false;
+                const indicator = document.getElementById('mode-indicator');
+                indicator.innerHTML = `
+                    <h3>🎯 一般練習模式</h3>
+                    <p>從所有已輸入的例句中隨機出題</p>
+                `;
+                indicator.style.borderLeftColor = '#667eea';
+                indicator.style.background = '#e7f3ff';
+            }
+            
+            startQuiz();
+        }
+
+        // 初始化批量輸入表格
+        function initBatchTable() {
+            const tbody = document.getElementById('batch-table-body');
+            if (tbody.children.length === 0) {
+                // 預設新增3行
+                for (let i = 0; i < 3; i++) {
+                    addBatchRow();
+                }
+            }
+        }
+
+        // 新增批量輸入行
+        function addBatchRow() {
+            const tbody = document.getElementById('batch-table-body');
+            const rowId = Date.now() + Math.random();
+            
+            const row = document.createElement('tr');
+            row.id = `batch-row-${rowId}`;
+            row.innerHTML = `
+                <td>
+                    <input type="text" class="batch-sentence" placeholder="例如：I live ___ Tokyo">
+                </td>
+                <td>
+                    <textarea class="batch-explanation" placeholder="解釋這個介詞的用法..."></textarea>
+                </td>
+                <td style="text-align: center;">
+                    <button class="remove-row" onclick="removeBatchRow('${rowId}')">❌</button>
+                </td>
+            `;
+            
+            tbody.appendChild(row);
+        }
+
+        // 移除批量輸入行
+        function removeBatchRow(rowId) {
+            const row = document.getElementById(`batch-row-${rowId}`);
+            if (row) {
+                row.remove();
+            }
+        }
+
+        // 清空批量輸入表格
+        function clearBatchTable() {
+            if (!confirm('確定要清空整個表格嗎？')) return;
+            
+            document.getElementById('batch-table-body').innerHTML = '';
+            initBatchTable();
+        }
+
+        // 儲存批量輸入的例句
+        function saveBatchExamples() {
+            const prep = document.getElementById('batch-prep-category').value;
+            const tbody = document.getElementById('batch-table-body');
+            const rows = tbody.querySelectorAll('tr');
+            
+            let validCount = 0;
+            let errorCount = 0;
+            const errors = [];
+
+            rows.forEach((row, index) => {
+                const sentence = row.querySelector('.batch-sentence').value.trim();
+                const explanation = row.querySelector('.batch-explanation').value.trim();
+
+                // 跳過空行
+                if (!sentence && !explanation) {
+                    return;
+                }
+
+                // 檢查格式
+                if (!sentence || !explanation) {
+                    errors.push(`第 ${index + 1} 行：請填寫完整的例句和解釋`);
+                    errorCount++;
+                    return;
+                }
+
+                if (!sentence.includes('___')) {
+                    errors.push(`第 ${index + 1} 行：例句中請用 ___ 表示介詞位置`);
+                    errorCount++;
+                    return;
+                }
+
+                // 儲存例句
+                data.examples[prep].push({
+                    sentence: sentence,
+                    explanation: explanation,
+                    preposition: prep,
+                    id: Date.now() + Math.random()
+                });
+
+                validCount++;
+            });
+
+            if (errorCount > 0) {
+                alert('❌ 發現錯誤：\n\n' + errors.join('\n') + '\n\n請修正後再試');
+                return;
+            }
+
+            if (validCount === 0) {
+                alert('⚠️ 沒有可儲存的例句（所有行都是空的）');
+                return;
+            }
+
+            saveData();
+            
+            // 清空表格
+            document.getElementById('batch-table-body').innerHTML = '';
+            initBatchTable();
+            
+            alert(`✅ 成功儲存 ${validCount} 個 "${prep}" 的例句！\n\n可以繼續選擇其他介詞輸入更多例句`);
+        }
+
+        // 執行搜尋
+        function performSearch() {
+            const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+            const prepFilter = document.getElementById('search-prep-filter').value;
+            const resultsContainer = document.getElementById('search-results-container');
+            const countElement = document.getElementById('search-count');
+
+            let allExamples = [];
+
+            // 收集所有例句
+            for (let prep in data.examples) {
+                if (prepFilter === 'all' || prepFilter === prep) {
+                    allExamples = allExamples.concat(data.examples[prep].map(ex => ({
+                        ...ex,
+                        preposition: prep
+                    })));
+                }
+            }
+
+            // 如果沒有搜尋詞，顯示所有（篩選後的）例句
+            if (!searchTerm) {
+                if (allExamples.length === 0) {
+                    resultsContainer.innerHTML = `
+                        <div class="no-results">
+                            <p style="font-size: 1.2em;">📝</p>
+                            <p>還沒有例句</p>
+                        </div>
+                    `;
+                    countElement.textContent = '共 0 個結果';
+                    return;
+                }
+
+                displaySearchResults(allExamples, '');
+                countElement.textContent = `共 ${allExamples.length} 個結果`;
+                return;
+            }
+
+            // 搜尋匹配的例句
+            const results = allExamples.filter(ex => {
+                const sentence = ex.sentence.toLowerCase();
+                const explanation = ex.explanation.toLowerCase();
+                return sentence.includes(searchTerm) || explanation.includes(searchTerm);
+            });
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <p style="font-size: 1.2em;">😔</p>
+                        <p>找不到符合的例句</p>
+                        <p style="font-size: 0.9em; color: #999;">試試其他關鍵字或調整篩選條件</p>
+                    </div>
+                `;
+                countElement.textContent = '共 0 個結果';
+            } else {
+                displaySearchResults(results, searchTerm);
+                countElement.textContent = `共 ${results.length} 個結果`;
+            }
+        }
+
+        // 顯示搜尋結果
+        function displaySearchResults(results, searchTerm) {
+            const container = document.getElementById('search-results-container');
+            
+            container.innerHTML = results.map(ex => {
+                // 高亮關鍵字
+                const highlightText = (text, term) => {
+                    if (!term) return text;
+                    const regex = new RegExp(`(${term})`, 'gi');
+                    return text.replace(regex, '<span class="highlight">$1</span>');
+                };
+
+                const highlightedSentence = highlightText(ex.sentence, searchTerm);
+                const highlightedExplanation = highlightText(ex.explanation, searchTerm);
+                const displaySentence = highlightedSentence.replace('___', `<span style="color: #667eea; font-weight: 700;">${ex.preposition}</span>`);
+
+                return `
+                    <div class="search-item">
+                        <div class="prep-badge">${ex.preposition.toUpperCase()}</div>
+                        <p><strong>例句：</strong>${displaySentence}</p>
+                        <p><strong>解釋：</strong>${highlightedExplanation}</p>
+                        <div class="search-item-actions">
+                            <button class="btn-view" onclick="viewInInputMode('${ex.preposition}', ${ex.id})">📝 前往編輯</button>
+                            <button class="btn-view" onclick="practiceThisSearchResult(${ex.id}, '${ex.preposition}')">🎯 練習這題</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 在輸入模式中查看特定例句
+        function viewInInputMode(prep, exampleId) {
+            // 切換到輸入模式
+            document.getElementById('prep-category').value = prep;
+            switchMode('input');
+            
+            // 滾動到該例句
+            setTimeout(() => {
+                const exampleItems = document.querySelectorAll('.example-item');
+                exampleItems.forEach(item => {
+                    if (item.querySelector('h4').textContent === prep.toUpperCase()) {
+                        // 找到對應的例句，可以加入高亮效果
+                        item.style.backgroundColor = '#fff3cd';
+                        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        
+                        // 3秒後移除高亮
+                        setTimeout(() => {
+                            item.style.backgroundColor = '';
+                        }, 3000);
+                    }
+                });
+            }, 100);
+        }
+
+        // 從搜尋結果練習特定題目
+        function practiceThisSearchResult(exampleId, prep) {
+            // 找到該例句
+            const example = data.examples[prep].find(ex => ex.id === exampleId);
+            if (!example) return;
+
+            // 切換到練習模式
+            switchMode('practice');
+
+            // 設置當前題目
+            setTimeout(() => {
+                currentQuestion = example;
+                selectedAnswer = null;
+
+                // 生成選項
+                let options = [example.preposition];
+                let otherPreps = allPrepositions.filter(p => p !== example.preposition);
+                
+                while (options.length < Math.min(5, allPrepositions.length)) {
+                    const randomPrep = otherPreps[Math.floor(Math.random() * otherPreps.length)];
+                    if (!options.includes(randomPrep)) {
+                        options.push(randomPrep);
+                    }
+                }
+                options.sort(() => Math.random() - 0.5);
+
+                document.getElementById('quiz-container').innerHTML = `
+                    <div class="quiz-card">
+                        <div style="background: #e7f3ff; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                            <strong>🔍 從搜尋結果練習</strong>
+                        </div>
+                        <div class="quiz-sentence">
+                            ${example.sentence.replace('___', '<span class="blank">?</span>')}
+                        </div>
+                        <div class="preposition-buttons">
+                            ${options.map(opt => `
+                                <button class="prep-btn" onclick="selectAnswer('${opt}')">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-success" onclick="checkAnswer()" style="margin-top: 20px;">✓ 確認答案</button>
+                        <div id="feedback"></div>
+                    </div>
+                `;
+
+                // 滾動到題目區域
+                document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // 初始化
+        loadData();
+        updateExamplesList();
+    </script>
+</body>
+</html>
