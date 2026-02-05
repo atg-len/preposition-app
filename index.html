@@ -343,6 +343,90 @@
             box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
         }
 
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.4);
+        }
+
+        .import-export-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .import-export-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .import-export-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #17a2b8;
+            color: white;
+            display: inline-block;
+        }
+
+        .file-input-label:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.4);
+        }
+
+        .import-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: #d1ecf1;
+            border-radius: 8px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .import-info h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .import-info ul {
+            margin-left: 20px;
+            color: #0c5460;
+        }
+
+        .import-info code {
+            background: #bee5eb;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
         .search-container {
             margin-bottom: 30px;
             background: #f8f9fa;
@@ -465,6 +549,225 @@
             text-align: center;
             padding: 40px;
             color: #999;
+        }
+
+        /* 手機版響應式設計 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header p {
+                font-size: 0.9em;
+            }
+
+            .tab {
+                padding: 15px 8px;
+                font-size: 0.85em;
+            }
+
+            .tab.small-tab {
+                font-size: 0.8em;
+                padding: 12px 5px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .input-group input,
+            .input-group textarea,
+            .input-group select,
+            .preposition-select select {
+                font-size: 16px; /* 防止 iOS 自動縮放 */
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.95em;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .action-buttons,
+            .batch-actions {
+                flex-direction: column;
+            }
+
+            .action-buttons .btn,
+            .batch-actions .btn {
+                width: 100%;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stat-item {
+                padding: 10px 0;
+            }
+
+            .quiz-sentence {
+                font-size: 1.2em;
+            }
+
+            .preposition-buttons {
+                gap: 8px;
+            }
+
+            .prep-btn {
+                padding: 10px 18px;
+                font-size: 0.95em;
+            }
+
+            .example-item,
+            .wrong-item,
+            .search-item {
+                padding: 12px;
+            }
+
+            .example-item p,
+            .wrong-item p,
+            .search-item p {
+                font-size: 0.95em;
+                word-break: break-word;
+            }
+
+            .edit-form .btn-group {
+                flex-direction: column;
+            }
+
+            .edit-form .btn-save,
+            .edit-form .btn-cancel {
+                width: 100%;
+            }
+
+            /* 批量輸入表格手機版優化 */
+            .batch-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .batch-table thead {
+                display: none;
+            }
+
+            .batch-table tbody {
+                display: block;
+            }
+
+            .batch-table tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid #e9ecef;
+                border-radius: 8px;
+                padding: 10px;
+                background: white;
+            }
+
+            .batch-table td {
+                display: block;
+                border: none;
+                padding: 8px 0;
+            }
+
+            .batch-table td:before {
+                content: attr(data-label);
+                font-weight: 600;
+                display: block;
+                margin-bottom: 5px;
+                color: #667eea;
+            }
+
+            .batch-table input,
+            .batch-table textarea {
+                font-size: 16px;
+            }
+
+            /* 搜尋功能手機版優化 */
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                font-size: 16px;
+            }
+
+            .search-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-filters select {
+                width: 100%;
+                font-size: 16px;
+            }
+
+            .search-results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .search-item-actions {
+                flex-direction: column;
+            }
+
+            .search-item-actions button {
+                width: 100%;
+            }
+
+            .batch-info ul {
+                font-size: 0.9em;
+            }
+
+            .mode-indicator {
+                padding: 12px;
+            }
+
+            .mode-indicator h3 {
+                font-size: 1.1em;
+            }
+
+            .mode-indicator p {
+                font-size: 0.9em;
+            }
+
+            .import-export-buttons {
+                flex-direction: column;
+            }
+
+            .import-export-buttons .btn,
+            .file-input-label {
+                width: 100%;
+            }
+        }
+
+        /* 超小螢幕優化 */
+        @media (max-width: 400px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .tab.small-tab {
+                font-size: 0.75em;
+                padding: 10px 3px;
+            }
+
+            .quiz-sentence {
+                font-size: 1.1em;
+            }
+
+            .prep-btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
         }
 
         .quiz-card {
@@ -670,6 +973,7 @@
             <button class="tab small-tab active" onclick="switchMode('input')">📝 單個輸入</button>
             <button class="tab small-tab" onclick="switchMode('batch')">📊 批量輸入</button>
             <button class="tab small-tab" onclick="switchMode('search')">🔍 搜尋例句</button>
+            <button class="tab small-tab" onclick="switchMode('data')">💾 數據管理</button>
             <button class="tab small-tab" onclick="switchMode('practice')">✏️ 練習模式</button>
         </div>
 
@@ -816,6 +1120,50 @@
                 </div>
             </div>
 
+            <!-- 數據管理模式 -->
+            <div id="data-mode" class="mode-content">
+                <div class="import-export-section">
+                    <h3>📤 匯出數據</h3>
+                    <p style="color: #666; margin-bottom: 15px;">將你的例句數據匯出，可以在其他裝置匯入使用</p>
+                    <div class="import-export-buttons">
+                        <button class="btn btn-primary" onclick="exportToJSON()">💾 匯出為 JSON</button>
+                        <button class="btn btn-primary" onclick="exportToCSV()">📊 匯出為 CSV</button>
+                        <button class="btn btn-primary" onclick="exportToTXT()">📄 匯出為 TXT</button>
+                    </div>
+                </div>
+
+                <div class="import-export-section">
+                    <h3>📥 匯入數據</h3>
+                    <p style="color: #666; margin-bottom: 15px;">從檔案匯入例句數據（支援 JSON、CSV、TXT 格式）</p>
+                    <div class="import-export-buttons">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="import-file" accept=".json,.csv,.txt" onchange="importData()">
+                            <label for="import-file" class="file-input-label">📂 選擇檔案匯入</label>
+                        </div>
+                        <button class="btn btn-danger" onclick="clearAllData()">🗑️ 清空所有數據</button>
+                    </div>
+                </div>
+
+                <div class="import-info">
+                    <h4>📋 檔案格式說明</h4>
+                    <ul>
+                        <li><strong>JSON：</strong>完整備份，包含所有數據（推薦）</li>
+                        <li><strong>CSV：</strong>表格格式，格式為：<code>介詞,例句,解釋</code></li>
+                        <li><strong>TXT：</strong>純文字格式，每行格式為：<code>介詞|例句|解釋</code></li>
+                    </ul>
+                    <p style="margin-top: 10px; font-size: 0.95em;">
+                        <strong>CSV/TXT 範例：</strong><br>
+                        CSV: <code>in,I live ___ Tokyo,表示在某地點內部</code><br>
+                        TXT: <code>in|I live ___ Tokyo|表示在某地點內部</code>
+                    </p>
+                </div>
+
+                <div class="import-export-section">
+                    <h3>📊 數據統計</h3>
+                    <div id="data-statistics"></div>
+                </div>
+            </div>
+
             <!-- 練習模式 -->
             <div id="practice-mode" class="mode-content">
                 <div id="mode-indicator" class="mode-indicator">
@@ -915,8 +1263,12 @@
                 document.querySelectorAll('.tab')[2].classList.add('active');
                 document.getElementById('search-mode').classList.add('active');
                 performSearch();
-            } else {
+            } else if (mode === 'data') {
                 document.querySelectorAll('.tab')[3].classList.add('active');
+                document.getElementById('data-mode').classList.add('active');
+                updateDataStatistics();
+            } else {
+                document.querySelectorAll('.tab')[4].classList.add('active');
                 document.getElementById('practice-mode').classList.add('active');
                 startQuiz();
             }
@@ -1338,14 +1690,14 @@
             const row = document.createElement('tr');
             row.id = `batch-row-${rowId}`;
             row.innerHTML = `
-                <td>
+                <td data-label="例句">
                     <input type="text" class="batch-sentence" placeholder="例如：I live ___ Tokyo">
                 </td>
-                <td>
+                <td data-label="解釋">
                     <textarea class="batch-explanation" placeholder="解釋這個介詞的用法..."></textarea>
                 </td>
-                <td style="text-align: center;">
-                    <button class="remove-row" onclick="removeBatchRow('${rowId}')">❌</button>
+                <td data-label="操作" style="text-align: center;">
+                    <button class="remove-row" onclick="removeBatchRow('${rowId}')">❌ 刪除</button>
                 </td>
             `;
             
@@ -1590,6 +1942,329 @@
                 // 滾動到題目區域
                 document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
             }, 100);
+        }
+
+        // 匯出為 JSON
+        function exportToJSON() {
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            downloadFile(blob, 'preposition-data.json');
+            alert('✅ JSON 檔案已下載！');
+        }
+
+        // 匯出為 CSV
+        function exportToCSV() {
+            let csv = '介詞,例句,解釋\n';
+            
+            for (let prep in data.examples) {
+                data.examples[prep].forEach(ex => {
+                    // CSV 格式：處理逗號和引號
+                    const sentence = `"${ex.sentence.replace(/"/g, '""')}"`;
+                    const explanation = `"${ex.explanation.replace(/"/g, '""')}"`;
+                    csv += `${prep},${sentence},${explanation}\n`;
+                });
+            }
+            
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }); // 加入 BOM 以支援中文
+            downloadFile(blob, 'preposition-data.csv');
+            alert('✅ CSV 檔案已下載！');
+        }
+
+        // 匯出為 TXT
+        function exportToTXT() {
+            let txt = '介詞學習數據\n';
+            txt += '格式：介詞|例句|解釋\n';
+            txt += '='.repeat(50) + '\n\n';
+            
+            for (let prep in data.examples) {
+                if (data.examples[prep].length > 0) {
+                    txt += `[${prep.toUpperCase()}]\n`;
+                    data.examples[prep].forEach(ex => {
+                        txt += `${prep}|${ex.sentence}|${ex.explanation}\n`;
+                    });
+                    txt += '\n';
+                }
+            }
+            
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8;' });
+            downloadFile(blob, 'preposition-data.txt');
+            alert('✅ TXT 檔案已下載！');
+        }
+
+        // 下載檔案輔助函數
+        function downloadFile(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 匯入數據
+        function importData() {
+            const fileInput = document.getElementById('import-file');
+            const file = fileInput.files[0];
+            
+            if (!file) return;
+            
+            const reader = new FileReader();
+            const fileExtension = file.name.split('.').pop().toLowerCase();
+            
+            reader.onload = function(e) {
+                try {
+                    const content = e.target.result;
+                    
+                    if (fileExtension === 'json') {
+                        importJSON(content);
+                    } else if (fileExtension === 'csv') {
+                        importCSV(content);
+                    } else if (fileExtension === 'txt') {
+                        importTXT(content);
+                    } else {
+                        alert('❌ 不支援的檔案格式！請使用 JSON、CSV 或 TXT 檔案。');
+                        return;
+                    }
+                    
+                    saveData();
+                    updateDataStatistics();
+                    fileInput.value = ''; // 清空檔案選擇
+                    
+                } catch (error) {
+                    alert('❌ 匯入失敗：' + error.message);
+                }
+            };
+            
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        // 匯入 JSON
+        function importJSON(content) {
+            const importedData = JSON.parse(content);
+            
+            if (!confirm('確定要匯入數據嗎？\n選擇「確定」會合併數據，選擇「取消」則不匯入。')) {
+                return;
+            }
+            
+            let count = 0;
+            
+            // 合併例句數據
+            if (importedData.examples) {
+                for (let prep in importedData.examples) {
+                    if (!data.examples[prep]) {
+                        data.examples[prep] = [];
+                    }
+                    importedData.examples[prep].forEach(ex => {
+                        data.examples[prep].push({
+                            ...ex,
+                            id: Date.now() + Math.random() // 生成新的 ID
+                        });
+                        count++;
+                    });
+                }
+            }
+            
+            alert(`✅ 成功匯入 ${count} 個例句！`);
+        }
+
+        // 匯入 CSV
+        function importCSV(content) {
+            if (!confirm('確定要匯入 CSV 數據嗎？')) {
+                return;
+            }
+            
+            const lines = content.split('\n');
+            let count = 0;
+            let errors = [];
+            
+            // 跳過標題行
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+                
+                try {
+                    // 解析 CSV（處理引號內的逗號）
+                    const matches = line.match(/("([^"]|"")*"|[^,]+)/g);
+                    if (!matches || matches.length < 3) {
+                        errors.push(`第 ${i + 1} 行格式錯誤`);
+                        continue;
+                    }
+                    
+                    const prep = matches[0].replace(/"/g, '').trim();
+                    const sentence = matches[1].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+                    const explanation = matches[2].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+                    
+                    if (!allPrepositions.includes(prep)) {
+                        errors.push(`第 ${i + 1} 行：不支援的介詞 "${prep}"`);
+                        continue;
+                    }
+                    
+                    if (!sentence.includes('___')) {
+                        errors.push(`第 ${i + 1} 行：例句缺少 ___ 符號`);
+                        continue;
+                    }
+                    
+                    data.examples[prep].push({
+                        sentence: sentence,
+                        explanation: explanation,
+                        preposition: prep,
+                        id: Date.now() + Math.random()
+                    });
+                    count++;
+                    
+                } catch (error) {
+                    errors.push(`第 ${i + 1} 行解析失敗`);
+                }
+            }
+            
+            let message = `✅ 成功匯入 ${count} 個例句！`;
+            if (errors.length > 0) {
+                message += `\n\n⚠️ ${errors.length} 行有錯誤：\n${errors.slice(0, 5).join('\n')}`;
+                if (errors.length > 5) {
+                    message += `\n... 還有 ${errors.length - 5} 個錯誤`;
+                }
+            }
+            alert(message);
+        }
+
+        // 匯入 TXT
+        function importTXT(content) {
+            if (!confirm('確定要匯入 TXT 數據嗎？')) {
+                return;
+            }
+            
+            const lines = content.split('\n');
+            let count = 0;
+            let errors = [];
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                
+                // 跳過空行、標題行和分隔行
+                if (!line || line.startsWith('介詞學習') || line.startsWith('格式：') || 
+                    line.startsWith('=') || line.startsWith('[')) {
+                    continue;
+                }
+                
+                try {
+                    const parts = line.split('|');
+                    if (parts.length < 3) continue;
+                    
+                    const prep = parts[0].trim();
+                    const sentence = parts[1].trim();
+                    const explanation = parts[2].trim();
+                    
+                    if (!allPrepositions.includes(prep)) {
+                        errors.push(`第 ${i + 1} 行：不支援的介詞 "${prep}"`);
+                        continue;
+                    }
+                    
+                    if (!sentence.includes('___')) {
+                        errors.push(`第 ${i + 1} 行：例句缺少 ___ 符號`);
+                        continue;
+                    }
+                    
+                    data.examples[prep].push({
+                        sentence: sentence,
+                        explanation: explanation,
+                        preposition: prep,
+                        id: Date.now() + Math.random()
+                    });
+                    count++;
+                    
+                } catch (error) {
+                    errors.push(`第 ${i + 1} 行解析失敗`);
+                }
+            }
+            
+            let message = `✅ 成功匯入 ${count} 個例句！`;
+            if (errors.length > 0) {
+                message += `\n\n⚠️ ${errors.length} 行有錯誤：\n${errors.slice(0, 5).join('\n')}`;
+                if (errors.length > 5) {
+                    message += `\n... 還有 ${errors.length - 5} 個錯誤`;
+                }
+            }
+            alert(message);
+        }
+
+        // 清空所有數據
+        function clearAllData() {
+            if (!confirm('⚠️ 警告：這將清空所有例句和成績數據！\n\n建議先匯出備份再清空。\n\n確定要繼續嗎？')) {
+                return;
+            }
+            
+            if (!confirm('再次確認：真的要清空所有數據嗎？此操作無法復原！')) {
+                return;
+            }
+            
+            // 重置所有數據
+            data = {
+                examples: {},
+                stats: {
+                    correct: 0,
+                    incorrect: 0,
+                    wrongQuestions: []
+                }
+            };
+            
+            // 初始化所有介詞分類
+            allPrepositions.forEach(prep => {
+                data.examples[prep] = [];
+            });
+            
+            saveData();
+            updateDataStatistics();
+            alert('✅ 所有數據已清空！');
+        }
+
+        // 更新數據統計
+        function updateDataStatistics() {
+            const container = document.getElementById('data-statistics');
+            
+            let totalExamples = 0;
+            let prepStats = [];
+            
+            allPrepositions.forEach(prep => {
+                const count = data.examples[prep] ? data.examples[prep].length : 0;
+                totalExamples += count;
+                if (count > 0) {
+                    prepStats.push({ prep, count });
+                }
+            });
+            
+            prepStats.sort((a, b) => b.count - a.count);
+            
+            let html = `
+                <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">總計</h4>
+                    <p style="font-size: 1.5em; font-weight: 700; color: #333;">
+                        ${totalExamples} 個例句
+                    </p>
+                    <p style="color: #666; margin-top: 5px;">
+                        已練習 ${data.stats.correct + data.stats.incorrect} 題，
+                        正確率 ${data.stats.correct + data.stats.incorrect > 0 ? 
+                            Math.round((data.stats.correct / (data.stats.correct + data.stats.incorrect)) * 100) : 0}%
+                    </p>
+                </div>
+            `;
+            
+            if (prepStats.length > 0) {
+                html += `
+                    <div style="background: white; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">各介詞例句數量</h4>
+                        ${prepStats.map(item => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                <span style="font-weight: 600; color: #333;">${item.prep}</span>
+                                <span style="color: #667eea; font-weight: 700;">${item.count} 個</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
         }
 
         // 初始化
